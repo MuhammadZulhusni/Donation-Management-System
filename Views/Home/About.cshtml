@@ -1,0 +1,382 @@
+@model DonationAPI.Models.Donor
+
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<div id="page-content" class="fade-in-hidden">
+
+    <div class="about-hero position-relative overflow-hidden mb-5">
+        <div class="container position-relative text-center text-white py-5" style="z-index: 2;">
+            <i class="bi bi-heart-fill mb-3" style="font-size: 4rem; opacity: 0.9;"></i>
+            <h1 class="display-3 fw-bold mb-3">About Our Mission</h1>
+            <p class="lead fs-4 mb-0">Supporting Palestine through transparent and efficient donation management</p>
+        </div>
+    </div>
+    
+    <div class="container mb-5">
+        
+        <div class="row mb-5" data-aos="fade-up" data-aos-duration="1000">
+            <div class="col-lg-10 mx-auto">
+                <div class="card border-0 shadow-lg feature-card"> <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 rounded-circle p-4 mb-3">
+                                <i class="bi bi-flag-fill text-primary" style="font-size: 3rem;"></i>
+                            </div>
+                            <h2 class="display-5 fw-bold mb-3">Our Mission</h2>
+                        </div>
+                        <p class="lead text-center mb-4">
+                            The Palestine Donation Management System is dedicated to providing a centralized, 
+                            transparent, and efficient solution for managing humanitarian aid contributions to Palestine.
+                        </p>
+                        <p class="text-muted fs-5 text-center mb-0">
+                            We believe that every donation counts, and through proper management and accountability, 
+                            we ensure that each contribution makes the maximum impact in supporting Palestinian 
+                            families, providing medical aid, food security, shelter, and education.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-5">
+            <div class="text-center mb-5" data-aos="fade-down">
+                <h2 class="display-5 fw-bold mb-3">System Capabilities</h2>
+                <p class="text-muted fs-5">Powerful features for comprehensive donation management</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-box h-100 p-4 bg-white border-0 shadow-sm rounded-3 feature-card">
+                        <div class="icon-box icon-wrapper bg-gradient-primary mb-3 mx-auto"> <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Donor Management</h4>
+                        <p class="text-muted mb-0">
+                            Complete CRUD operations for donor records. Create, view, edit, and manage 
+                            comprehensive donor profiles with contact information and contribution history.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-box h-100 p-4 bg-white border-0 shadow-sm rounded-3 feature-card">
+                        <div class="icon-box icon-wrapper bg-gradient-success mb-3 mx-auto">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Donation Tracking</h4>
+                        <p class="text-muted mb-0">
+                            Precise logging of donation amounts, dates, and purposes. Link each contribution 
+                            directly to donors with automatic timestamp recording.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-box h-100 p-4 bg-white border-0 shadow-sm rounded-3 feature-card">
+                        <div class="icon-box icon-wrapper bg-gradient-info mb-3 mx-auto">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Analytics & Reports</h4>
+                        <p class="text-muted mb-0">
+                            Generate detailed reports and analytics to track donation trends, donor engagement, 
+                            and fund allocation for complete transparency.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-box h-100 p-4 bg-white border-0 shadow-sm rounded-3 feature-card">
+                        <div class="icon-box icon-wrapper bg-gradient-warning mb-3 mx-auto">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Data Security</h4>
+                        <p class="text-muted mb-0">
+                            Enterprise-grade security with encrypted data storage, secure authentication, 
+                            and role-based access controls.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-box h-100 p-4 bg-white border-0 shadow-sm rounded-3 feature-card">
+                        <div class="icon-box icon-wrapper bg-gradient-danger mb-3 mx-auto">
+                            <i class="bi bi-layers-fill"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">MVC Architecture</h4>
+                        <p class="text-muted mb-0">
+                            Built using ASP.NET Core MVC pattern ensuring scalability, maintainability, 
+                            and robust application structure.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-box h-100 p-4 bg-white border-0 shadow-sm rounded-3 feature-card">
+                        <div class="icon-box icon-wrapper bg-gradient-secondary mb-3 mx-auto">
+                            <i class="bi bi-speedometer2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">User-Friendly Interface</h4>
+                        <p class="text-muted mb-0">
+                            Intuitive design with responsive layout, making donation management 
+                            efficient and accessible on any device.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-5">
+            <div class="text-center mb-5" data-aos="fade-down">
+                <h2 class="display-5 fw-bold mb-3">Meet the Founder</h2>
+                <p class="text-muted fs-5">The visionary behind this humanitarian platform</p>
+            </div>
+
+            <div class="row justify-content-center" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg overflow-hidden feature-card">
+                        <div class="row g-0">
+                            <div class="col-md-4 bg-gradient-primary d-flex align-items-center justify-content-center p-5">
+                                <div class="founder-image-frame">
+                                    <img src="~/images/founder.jpg" alt="Muhammad Zulhusni Bin Rosdan - Founder" asp-append-version="true" class="rounded-circle-fix" />
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body p-5">
+                                    <span class="badge bg-primary mb-3 px-3 py-2">
+                                        <i class="bi bi-award-fill me-2"></i>System Founder & Developer
+                                    </span>
+                                    <h3 class="display-6 fw-bold mb-3">Muhammad Zulhusni Bin Rosdan</h3>
+                                    
+                                    <div class="mb-4">
+                                        <div class="d-flex align-items-center mb-2 p-2 stat-item">
+                                            <i class="bi bi-building text-primary me-3 fs-5"></i>
+                                            <div>
+                                                <strong class="d-block">Universiti Poly-Tech Malaysia</strong>
+                                                <span class="text-muted">Final Year Student</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center mb-2 p-2 stat-item">
+                                            <i class="bi bi-mortarboard text-success me-3 fs-5"></i>
+                                            <span class="text-muted">Computer Application Development</span>
+                                        </div>
+                                        <div class="d-flex align-items-center p-2 stat-item">
+                                            <i class="bi bi-geo-alt text-danger me-3 fs-5"></i>
+                                            <span class="text-muted">Kuala Lumpur, Malaysia</span>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <h5 class="fw-bold mb-3">About the Developer</h5>
+                                    <p class="text-muted mb-4">
+                                        As a final year student at Universiti Poly-Tech Malaysia, Muhammad Zulhusni 
+                                        developed this donation management system with a vision to create meaningful 
+                                        impact through technology. Driven by compassion for the Palestinian cause and 
+                                        expertise in software development, he designed this platform to ensure that 
+                                        humanitarian aid reaches those who need it most.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-5" data-aos="fade-up">
+            <div class="card border-0 shadow-sm bg-dark text-white feature-card">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-lg-4 text-center mb-4 mb-lg-0" data-aos="fade-right">
+                            <i class="bi bi-code-square" style="font-size: 5rem; opacity: 0.8;"></i>
+                            <h3 class="fw-bold mt-3">Built With Modern Technology</h3>
+                        </div>
+                        <div class="col-lg-8" data-aos="fade-left">
+                            <div class="row g-3">
+                                <div class="col-md-6"><div class="tech-badge tech-badge-hover"><i class="bi bi-microsoft text-primary me-2"></i><span>ASP.NET Core MVC</span></div></div>
+                                <div class="col-md-6"><div class="tech-badge tech-badge-hover"><i class="bi bi-code-slash text-success me-2"></i><span>C# Programming</span></div></div>
+                                <div class="col-md-6"><div class="tech-badge tech-badge-hover"><i class="bi bi-database text-warning me-2"></i><span>SQL Server Database</span></div></div>
+                                <div class="col-md-6"><div class="tech-badge tech-badge-hover"><i class="bi bi-bootstrap text-info me-2"></i><span>Bootstrap 5</span></div></div>
+                                <div class="col-md-6"><div class="tech-badge tech-badge-hover"><i class="bi bi-braces text-danger me-2"></i><span>Entity Framework Core</span></div></div>
+                                <div class="col-md-6"><div class="tech-badge tech-badge-hover"><i class="bi bi-palette text-light me-2"></i><span>Responsive Design</span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-5" data-aos="zoom-in">
+            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-heart-pulse-fill text-success mb-3" style="font-size: 3.5rem;"></i>
+                        <h3 class="fw-bold mb-3">Our Impact for Palestine</h3>
+                    </div>
+                    <div class="row text-center g-4">
+                        <div class="col-md-3"><div class="p-3 stat-item"><h2 class="display-5 fw-bold text-success mb-2">100%</h2><p class="text-muted mb-0">Transparency</p></div></div>
+                        <div class="col-md-3"><div class="p-3 stat-item"><h2 class="display-5 fw-bold text-primary mb-2">24/7</h2><p class="text-muted mb-0">System Access</p></div></div>
+                        <div class="col-md-3"><div class="p-3 stat-item"><h2 class="display-5 fw-bold text-warning mb-2">Secure</h2><p class="text-muted mb-0">Data Protection</p></div></div>
+                        <div class="col-md-3"><div class="p-3 stat-item"><h2 class="display-5 fw-bold text-danger mb-2">Direct</h2><p class="text-muted mb-0">Aid Impact</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+/* ------------------------------------------------------------------- */
+/* ANIMATION & TRANSITION STYLES */
+/* ------------------------------------------------------------------- */
+
+/* Page Load Fade-In Transition (Your Existing Code) */
+#page-content {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
+}
+.fade-in-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+.fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Feature Cards (Used for Mission, Capabilities, and Tech Stack cards) */
+.feature-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.feature-card:hover {
+    transform: translateY(-10px); /* Lift */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+}
+
+/* Icon Wrapper for the animated icon rotation/scale */
+.icon-wrapper {
+    /* Your existing icon-box styles define size/color, this adds animation */
+    transition: all 0.3s ease;
+}
+.feature-card:hover .icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+}
+.icon-wrapper i {
+    /* Ensure icon color is white */
+    color: white;
+}
+
+/* Stat Items (Used for Founder Details and Impact Scorecard) */
+.stat-item {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+.stat-item:hover {
+    background-color: #f8f9fa; /* Subtle background change */
+    transform: scale(1.03); /* Subtle scale up */
+}
+
+/* Tech Badge Hover Effect (Slide/Lift) */
+.tech-badge-hover {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.tech-badge-hover:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+/* ------------------------------------------------------------------- */
+/* CORE STYLES & GRADIENTS (From Home Page) */
+/* ------------------------------------------------------------------- */
+.navbar-light, .navbar { 
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+}
+
+.about-hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+                      url('https://www.thenation.com/wp-content/uploads/2025/10/GettyImages-2236263381.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    position: relative; 
+    top: 0;
+    width: 100%;
+    margin-top: -100px !important; 
+    padding-top: 100px; 
+}
+
+.icon-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-box i {
+    font-size: 2rem;
+}
+
+/* Gradient Definitions */
+.bg-gradient-primary { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+.bg-gradient-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.bg-gradient-info { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+.bg-gradient-warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+.bg-gradient-danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+.bg-gradient-secondary { background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); }
+
+/* Founder Image Styles */
+.founder-image-frame { width: 280px; height: 280px; position: relative; }
+.rounded-circle-fix {
+    width: 100%; height: 100%; object-fit: cover;
+    border: 5px solid white; border-radius: 50%; 
+}
+
+/* Tech Badges */
+.tech-badge {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@@media (max-width: 768px) {
+    .founder-image-frame { width: 200px; height: 200px; margin: 0 auto; }
+    .display-3 { font-size: 2.5rem; }
+    .display-5 { font-size: 2rem; }
+    .about-hero { padding-top: 80px; margin-top: -80px !important; }
+}
+</style>
+
+<script>
+// Page Load Fade-In Animation (Your Existing Code)
+document.addEventListener("DOMContentLoaded", function() {
+    const pageContent = document.getElementById('page-content');
+    
+    if (pageContent) {
+        // This slight delay is essential to ensure the CSS registers the initial 'hidden' state
+        setTimeout(() => {
+            pageContent.classList.remove('fade-in-hidden');
+            pageContent.classList.add('fade-in-visible');
+        }, 50); // The 50ms delay is important
+    }
+    
+    // Ensure AOS is initialized or re-initialized here
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800, 
+            easing: 'ease-out',
+            once: true
+        });
+    }
+});
+</script>

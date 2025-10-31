@@ -1,0 +1,548 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Hero Section with Background Image -->
+<div class="hero-section position-relative overflow-hidden mb-5">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container position-relative" style="z-index: 3; padding: 195px 20px 100px 20px;">
+        <div class="row align-items-center">
+            <div class="col-lg-7 text-white" data-aos="fade-right">
+                <span class="badge bg-white text-dark px-3 py-2 mb-3 fw-semibold">
+                    <i class="bi bi-heart-fill text-danger me-2"></i>Humanitarian Relief Platform
+                </span>
+                <h1 class="display-3 fw-bold mb-4" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">
+                    Supporting Palestine<br/>
+                    <span class="text-warning">One Donation at a Time</span>
+                </h1>
+                <p class="lead mb-4 fs-5" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.8);">
+                    Professional donation management system ensuring transparency, accountability, 
+                    and direct impact for humanitarian aid to Palestinian communities.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a asp-area="" asp-controller="Donation" asp-action="Create" class="btn btn-warning btn-lg px-4 py-3 fw-semibold btn-hover-lift">
+                        <i class="bi bi-heart-fill me-2"></i>Make a Donation
+                    </a>
+                    <a asp-area="" asp-controller="Donor" asp-action="Index" class="btn btn-outline-light btn-lg px-4 py-3 fw-semibold btn-hover-lift">
+                        <i class="bi bi-people me-2"></i>View Donors
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 mt-5 mt-lg-0" data-aos="fade-left">
+                <div class="stats-card bg-white rounded-4 shadow-lg p-4">
+                    <div class="row text-center g-3">
+                        <div class="col-6">
+                            <div class="stat-item p-3">
+                                <i class="bi bi-people-fill text-primary mb-2" style="font-size: 2.5rem;"></i>
+                                <h3 class="fw-bold mb-0 counter" data-target="@ViewBag.Stats.ActiveDonors">0</h3>
+                                <p class="text-muted small mb-0">Active Donors</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-item p-3">
+                                <i class="bi bi-cash-stack text-success mb-2" style="font-size: 2.5rem;"></i>
+                                <h3 class="fw-bold mb-0 counter" data-target="@ViewBag.Stats.TotalDonations">0</h3>
+                                <p class="text-muted small mb-0">Total Donations</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-item p-3">
+                                <i class="bi bi-currency-dollar text-warning mb-2" style="font-size: 2.5rem;"></i>
+                                <h3 class="fw-bold mb-0">
+                                    @* <span class="currency-prefix">RM </span> *@
+                                    <span class="counter currency-counter" data-target="@ViewBag.Stats.TotalAmount">0</span>
+                                </h3>
+                                <p class="text-muted small mb-0">Total Raised</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-item p-3">
+                                <i class="bi bi-calendar-check text-info mb-2" style="font-size: 2.5rem;"></i>
+                                <h3 class="fw-bold mb-0 counter" data-target="@ViewBag.Stats.RecentDonations">0</h3>
+                                <p class="text-muted small mb-0">Last 30 Days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Interactive Feature Cards -->
+<div class="container mb-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="display-5 fw-bold mb-3">System Features</h2>
+        <p class="text-muted fs-5">Comprehensive tools for managing donations and donors</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-wrapper bg-gradient-primary mb-3 mx-auto">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Register Donor</h5>
+                    <p class="text-muted small mb-4">
+                        Add new donors to the system with complete profile management and tracking capabilities.
+                    </p>
+                    <a asp-area="" asp-controller="Donor" asp-action="Create" class="btn btn-primary w-100 btn-hover-lift">
+                        <i class="bi bi-plus-lg me-2"></i>Add Donor
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-wrapper bg-gradient-success mb-3 mx-auto">
+                        <i class="bi bi-cash-coin"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Record Donation</h5>
+                    <p class="text-muted small mb-4">
+                        Log contributions with detailed information, timestamps, and automatic receipt generation.
+                    </p>
+                    <a asp-area="" asp-controller="Donation" asp-action="Create" class="btn btn-success w-100 btn-hover-lift">
+                        <i class="bi bi-plus-lg me-2"></i>Add Donation
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-wrapper bg-gradient-info mb-3 mx-auto">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Manage Donors</h5>
+                    <p class="text-muted small mb-4">
+                        Access complete donor database with search, filter, edit, and delete operations.
+                    </p>
+                    <a asp-area="" asp-controller="Donor" asp-action="Index" class="btn btn-info w-100 btn-hover-lift">
+                        <i class="bi bi-list-ul me-2"></i>View List
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="feature-card card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-wrapper bg-gradient-warning mb-3 mx-auto">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Manage Donations</h5>
+                    <p class="text-muted small mb-4">
+                        Track all donations with comprehensive reporting, analytics, and export options.
+                    </p>
+                    <a asp-area="" asp-controller="Donation" asp-action="Index" class="btn btn-warning w-100 btn-hover-lift">
+                        <i class="bi bi-list-ul me-2"></i>View List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Impact Areas with Tabs -->
+<div class="bg-light py-5 mb-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">Our Impact in Palestine</h2>
+            <p class="text-muted fs-5">Where your donations make a real difference</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                <div class="impact-card">
+                    <div class="impact-icon bg-danger">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mt-3 mb-2">Medical Aid</h4>
+                    <p class="text-muted mb-0">Emergency healthcare, medicines, and medical equipment for hospitals and clinics.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                <div class="impact-card">
+                    <div class="impact-icon bg-success">
+                        <i class="bi bi-basket-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mt-3 mb-2">Food Security</h4>
+                    <p class="text-muted mb-0">Essential food packages, clean water, and nutrition programs for families.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                <div class="impact-card">
+                    <div class="impact-icon bg-primary">
+                        <i class="bi bi-house-heart-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mt-3 mb-2">Shelter & Housing</h4>
+                    <p class="text-muted mb-0">Temporary shelters, rebuilding homes, and essential housing materials.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                <div class="impact-card">
+                    <div class="impact-icon bg-warning">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mt-3 mb-2">Education</h4>
+                    <p class="text-muted mb-0">School supplies, educational resources, and support for students.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose Us -->
+<div class="container mb-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+            <h2 class="display-5 fw-bold mb-4">Why Our Platform?</h2>
+            <div class="accordion" id="accordionFeatures">
+                <div class="accordion-item border-0 shadow-sm mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                            <i class="bi bi-shield-check text-success me-3 fs-4"></i>
+                            Complete Transparency
+                        </button>
+                    </h2>
+                    <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#accordionFeatures">
+                        <div class="accordion-body">
+                            Every donation is tracked in real-time with detailed records. View complete transaction history and impact reports.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 shadow-sm mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                            <i class="bi bi-lock-fill text-danger me-3 fs-4"></i>
+                            Secure & Reliable
+                        </button>
+                    </h2>
+                    <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#accordionFeatures">
+                        <div class="accordion-body">
+                            Enterprise-grade security with encrypted data storage and secure transaction processing.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                            <i class="bi bi-lightning-fill text-warning me-3 fs-4"></i>
+                            Easy to Use
+                        </button>
+                    </h2>
+                    <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#accordionFeatures">
+                        <div class="accordion-body">
+                            Intuitive interface designed for efficiency. Complete any task in just a few clicks.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="card border-0 shadow-lg overflow-hidden">
+                <div class="card-body p-0">
+                    <div class="bg-gradient-primary text-white p-5">
+                        <i class="bi bi-award-fill mb-4" style="font-size: 4rem; opacity: 0.9;"></i>
+                        <h3 class="fw-bold mb-3">Trusted by Thousands</h3>
+                        <p class="mb-4 fs-5">
+                            Our commitment to transparency and accountability has made us a trusted platform 
+                            for donors worldwide supporting Palestine relief efforts.
+                        </p>
+                        <div class="row text-center mt-4">
+                            <div class="col-4">
+                                <h2 class="fw-bold mb-0">A+</h2>
+                                <small>Rating</small>
+                            </div>
+                            <div class="col-4 border-start border-end border-white border-opacity-25">
+                                <h2 class="fw-bold mb-0">24/7</h2>
+                                <small>Support</small>
+                            </div>
+                            <div class="col-4">
+                                <h2 class="fw-bold mb-0">99%</h2>
+                                <small>Uptime</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white">
+                        <a asp-area="" asp-controller="Home" asp-action="About" class="btn btn-outline-primary w-100 btn-hover-lift">
+                            Learn More About Us <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container mb-5">
+    <div class="card border-0 shadow-lg overflow-hidden" data-aos="fade-up">
+        <div class="row g-0">
+            <div class="col-md-8 bg-dark text-white p-5">
+                <h3 class="fw-bold mb-3">Ready to Make a Difference?</h3>
+                <p class="mb-4 fs-5">
+                    Join thousands of donors supporting humanitarian relief in Palestine. 
+                    Every contribution counts and makes a tangible impact on lives.
+                </p>
+                <a asp-area="" asp-controller="Donation" asp-action="Create" class="btn btn-warning btn-lg px-4 fw-semibold btn-hover-lift">
+                    <i class="bi bi-heart-fill me-2"></i>Start Donating Today
+                </a>
+            </div>
+            <div class="col-md-4 bg-light p-5 d-flex flex-column justify-content-center">
+                <h5 class="fw-bold mb-3">Need Help?</h5>
+                <a asp-area="" asp-controller="Home" asp-action="FAQ"  class="btn btn-outline-dark mb-2 btn-hover-lift">
+                    <i class="bi bi-question-circle me-2"></i>View FAQ
+                </a>
+                <a asp-area="" asp-controller="Home" asp-action="About" class="btn btn-outline-dark btn-hover-lift">
+                    <i class="bi bi-info-circle me-2"></i>About Platform
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Hero Section */
+.hero-section {
+    background-image: url('https://cdn.wallpapersafari.com/23/60/BTkf0o.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    min-height: 600px;
+    margin-top: -95px; 
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    animation: pulse 15s ease-in-out infinite;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+@@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Stats Counter Animation */
+.counter {
+    font-size: 2.5rem;
+    color: #1f2937;
+}
+
+/* Feature Cards */
+.feature-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+}
+
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.icon-wrapper i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.feature-card:hover .icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Impact Cards */
+.impact-card {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.impact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.impact-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+}
+
+/* Button Hover Effect */
+.btn-hover-lift {
+    transition: all 0.3s ease;
+}
+
+.btn-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Accordion Custom Styles */
+.accordion-button:not(.collapsed) {
+    background-color: #f8f9fa;
+    color: #1f2937;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(0,0,0,.125);
+}
+
+/* Stats Card Animation */
+.stats-card {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-item {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.stat-item:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 20px !important;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem;
+    }
+}
+</style>
+
+<script>
+// Enhanced Counter Animation with smooth easing
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.counter');
+    
+    // Easing function for smooth animation
+    function easeOutQuart(x) {
+        return 1 - Math.pow(1 - x, 4);
+    }
+    
+    counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const isCurrency = counter.classList.contains('currency-counter');
+        const duration = 2500; // 2.5 seconds for smoother animation
+        const frameRate = 1000 / 60; // 60 FPS
+        const totalFrames = Math.round(duration / frameRate);
+        let frame = 0;
+        
+        const countUp = () => {
+            frame++;
+            const progress = easeOutQuart(frame / totalFrames);
+            const current = progress * target;
+            
+            if (isCurrency) {
+                // Format currency with thousand separators
+                counter.textContent = Math.floor(current).toLocaleString('en-MY');
+            } else {
+                // Format regular numbers
+                counter.textContent = Math.floor(current).toLocaleString();
+            }
+            
+            if (frame < totalFrames) {
+                requestAnimationFrame(countUp);
+            } else {
+                // Ensure final value is exact
+                if (isCurrency) {
+                    counter.textContent = Math.floor(target).toLocaleString('en-MY');
+                } else {
+                    counter.textContent = target.toLocaleString();
+                }
+            }
+        };
+        
+        // Start animation with slight delay for stagger effect
+        const delay = Array.from(counters).indexOf(counter) * 100;
+        setTimeout(() => {
+            requestAnimationFrame(countUp);
+        }, delay);
+    });
+});
+</script>
+
+<!-- AOS Animation Library (Add to _Layout.cshtml head section) -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        easing: 'ease-out',
+        once: true
+    });
+</script>

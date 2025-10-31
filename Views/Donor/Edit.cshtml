@@ -1,0 +1,68 @@
+@model DonationAPI.Models.Donor
+
+@{
+    ViewData["Title"] = "Edit Donor";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        
+        <div class="col-md-8 col-lg-6">
+            
+            <div class="text-center mb-4">
+                <h1 class="display-5 fw-bold text-primary">
+                    <i class="bi bi-person-gear me-2"></i> Edit Donor Information
+                </h1>
+                <p class="lead text-muted">Update contact details for @Model.Name (ID: @Model.Id).</p>
+                <hr class="w-50 mx-auto" />
+            </div>
+
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-4 p-md-5">
+                    
+                    <form asp-action="Edit" method="post">
+                        
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+                        
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="form-floating mb-4">
+                            <input asp-for="Name" class="form-control" placeholder="Enter full name" />
+                            <label asp-for="Name" class="form-label">Name</label>
+                            <span asp-validation-for="Name" class="text-danger small mt-1 d-block"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-4">
+                            <input asp-for="Email" class="form-control" placeholder="example@domain.com" />
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-5">
+                            <input asp-for="Phone" class="form-control" placeholder="Phone number" />
+                            <label asp-for="Phone" class="form-label">Phone</label>
+                            <span asp-validation-for="Phone" class="text-danger small mt-1 d-block"></span>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                <i class="bi bi-check-circle-fill me-2"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Cancel and Back to List
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
